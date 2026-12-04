@@ -1,0 +1,84 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #5c76e8;
+  border-radius: 16px;
+  padding: 18px 24px;
+  gap: 20px;
+  font-family: sans-serif;
+}
+
+.userBlock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 110px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.userLabel {
+  font-size: 13px;
+  font-weight: bold;
+  color: #111;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #111;
+}
+
+.text {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: #111;
+  word-break: break-word;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.postId {
+  font-size: 12px;
+  font-weight: bold;
+  color: #111;
+}
+
+.deleteBtn {
+  background-color: #3f51b5;
+  color: #111;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.deleteBtn:hover {
+  background-color: #32408f;
+}
