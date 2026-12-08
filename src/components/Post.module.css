@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #5c76e8;
+  background-color: #ffffff;
   border-radius: 16px;
   padding: 18px 24px;
   gap: 20px;
@@ -70,8 +70,8 @@
 }
 
 .deleteBtn {
-  background-color: #3f51b5;
-  color: #111;
+  background-color: #4a6b53;
+  color: #ffffff;
   font-weight: bold;
   border: none;
   border-radius: 8px;
@@ -80,5 +80,5 @@
 }
 
 .deleteBtn:hover {
-  background-color: #32408f;
+  background-color: #3d5a45;
 }

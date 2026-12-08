@@ -1,0 +1,35 @@
+.stickyMask {
+  position: sticky;
+  top: 0;
+  height: 48px;
+  margin-bottom: -8px;
+  z-index: 10;
+  padding: 0 80px;
+  display: flex;
+  gap: 60px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #eef2ed 40px, transparent 40px);
+}
+
+.stickyMaskLeft {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.stickyMaskLeft::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  height: 20px;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 -20px 0 0 #eef2ed;
+}
+
+.stickyMaskRight {
+  width: 390px;
+  flex-shrink: 0;
+}
