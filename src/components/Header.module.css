@@ -1,34 +1,42 @@
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #3d5a45;
-  padding: 15px 40px;
-  color: #ffffff;
+  padding: 16px 60px;
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .logo {
-  font-weight: bold;
-  font-size: 20px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+
+.logoImage {
+  height: 30px;
+  width: auto;
+  display: block;
 }
 
 .nav {
   display: flex;
-  gap: 30px;
+  gap: 32px;
 }
 
 .link {
   text-decoration: none;
-  color: #ffffff;
-  font-size: 18px;
+  color: #1d1d1f;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
 }
 
-.logoImage {
-  height: 32px;
-  width: auto;
-  display: block;
-  margin-left: 130px;
+.link:hover {
+  color: #0071e3;
 }

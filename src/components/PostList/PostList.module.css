@@ -1,45 +1,68 @@
 .section {
-  background-color: #dce4da;
-  padding: 30px 40px;
-  border-radius: 8px;
   flex: 1;
+  padding: 32px;
+  border-radius: 24px;
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
-  font-family: sans-serif;
 }
 
 .heading {
-  text-align: center;
+  margin: 0 0 24px 0;
   font-size: 24px;
-  margin-top: 0;
-  margin-bottom: 25px;
-  color: #111;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
-.empty {
+.empty,
+.loading {
   text-align: center;
-  color: #111;
-  font-size: 16px;
+  color: #86868b;
+  font-size: 15px;
+  padding: 20px 0;
+}
+
+.error {
+  text-align: center;
+  color: #ff3b30;
+  background-color: rgba(255, 59, 48, 0.1);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .nextBtn {
   align-self: flex-end;
-  margin-top: 25px;
-  background-color: #4a6b53;
+  margin-top: 24px;
+  padding: 10px 22px;
+  background-color: #0071e3;
   color: #ffffff;
-  font-weight: bold;
+  font-size: 14px;
+  font-weight: 500;
   border: none;
-  border-radius: 12px;
-  padding: 8px 24px;
+  border-radius: 980px; /* Фирменная форма "капсулы" Apple */
   cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
 }
 
 .nextBtn:hover {
-  background-color: #3d5a45;
+  background-color: #0077ed;
+}
+
+.nextBtn:active {
+  transform: scale(0.98);
 }

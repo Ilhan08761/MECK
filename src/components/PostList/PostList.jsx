@@ -5,7 +5,7 @@ import styles from "./PostList.module.css";
 
 const API_URL = "https://6b127deb346a7b14ea751c95.mockapi.io/posts";
 
-const PostList = ({ refreshTrigger }) => {
+const PostList = ({ newPost }) => {
   const [allPosts, setAllPosts] = useState([]);
   const [currentPosts, setCurrentPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -16,9 +16,9 @@ const PostList = ({ refreshTrigger }) => {
     try {
       setLoading(true);
       setError(null);
-      const response = await axios.get(API_URL);
-      setAllPosts(response.data);
-      setCurrentPosts(response.data.slice(0, 3));
+      const { data } = await axios.get(API_URL);
+      setAllPosts(data);
+      setCurrentPosts(data.slice(0, 3));
       setPage(1);
     } catch (err) {
       setError("Ошибка при загрузке постов");
@@ -30,37 +30,40 @@ const PostList = ({ refreshTrigger }) => {
 
   useEffect(() => {
     fetchPosts();
-  }, [refreshTrigger]);
+  }, []);
+
+  useEffect(() => {
+    if (!newPost) return;
+    setAllPosts((prev) => [newPost, ...prev]);
+    setCurrentPosts((prev) => [newPost, ...prev]);
+  }, [newPost]);
 
   const loadMorePosts = () => {
-    const nextPage = page + 1;
     const startIndex = currentPosts.length;
-    const endIndex = startIndex + 10;
-    setPage(nextPage);
+    setPage((prev) => prev + 1);
     setCurrentPosts((prev) => [
       ...prev,
-      ...allPosts.slice(startIndex, endIndex),
+      ...allPosts.slice(startIndex, startIndex + 10),
     ]);
   };
 
-  const handleDelete = (id) => {
-    axios
-      .delete(`${API_URL}/${id}`)
-      .then(() => {
-        setAllPosts((prev) => prev.filter((post) => post.id !== id));
-        setCurrentPosts((prev) => prev.filter((post) => post.id !== id));
-      })
-      .catch((err) => {
-        setError("Ошибка при удалении поста");
-        console.error(err);
-      });
+  const handleDelete = async (id) => {
+    try {
+      await axios.delete(`${API_URL}/${id}`);
+      const filterById = (list) => list.filter((post) => post.id !== id);
+      setAllPosts(filterById);
+      setCurrentPosts(filterById);
+    } catch (err) {
+      setError("Ошибка при удалении поста");
+      console.error(err);
+    }
   };
 
   if (loading) {
     return (
       <section className={styles.section}>
         <h2 className={styles.heading}>Список постов</h2>
-        <p className={styles.empty}>Загрузка постов...</p>
+        <p className={styles.loading}>Загрузка постов...</p>
       </section>
     );
   }
@@ -69,7 +72,7 @@ const PostList = ({ refreshTrigger }) => {
     return (
       <section className={styles.section}>
         <h2 className={styles.heading}>Список постов</h2>
-        <p className={styles.empty}>{error}</p>
+        <p className={styles.error}>{error}</p>
       </section>
     );
   }
@@ -81,7 +84,13 @@ const PostList = ({ refreshTrigger }) => {
       <div className={styles.list}>
         {currentPosts.length > 0 ? (
           currentPosts.map((post) => (
-            <Post key={post.id} post={post} onDelete={handleDelete} />
+            <Post
+              key={post.id}
+              id={post.id}
+              title={post.title}
+              content={post.text}
+              onDelete={() => handleDelete(post.id)}
+            />
           ))
         ) : (
           <p className={styles.empty}>Постов пока нет. Напишите первый!</p>
